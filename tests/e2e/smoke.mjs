@@ -1,0 +1,34 @@
+// Quick visual smoke run: create a game, join as both players, set first word.
+import { createRequire } from 'node:module';
+const { chromium, devices } = createRequire(import.meta.url)('playwright');
+const BASE = process.env.BASE || 'http://localhost:4173/';
+const SHOTS = process.env.SHOTS || './shots';
+const b = await chromium.launch();
+const errors = [];
+const mk = async (dev, who) => {
+  const ctx = await b.newContext({ ...devices[dev], deviceScaleFactor: 1 });
+  const p = await ctx.newPage();
+  p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(`[${who}] ${m.type()}: ${m.text()}`); });
+  p.on('pageerror', e => errors.push(`[${who}] pageerror: ${e.message}`));
+  return p;
+};
+const M = await mk('iPhone 13', 'martin');
+const Y = await mk('Pixel 7', 'yanni');
+await M.goto(BASE);
+await M.waitForTimeout(700); await M.screenshot({ path: `${SHOTS}/01-welcome.png` });
+await M.getByRole('button', { name: 'Start our duel' }).click();
+await M.getByText('Who’s holding this phone?').waitFor();
+await M.waitForTimeout(700); await M.screenshot({ path: `${SHOTS}/02-join.png` });
+const link = await M.locator('.linkbox').first().textContent();
+await M.getByRole('button', { name: /I’m Martin/ }).click();
+await M.locator('.turn-banner').waitFor();
+await M.waitForTimeout(700); await M.screenshot({ path: `${SHOTS}/03-home-martin.png` });
+await Y.goto(link);
+await Y.getByRole('button', { name: /I’m Yanni/ }).waitFor();
+await Y.waitForTimeout(700); await Y.screenshot({ path: `${SHOTS}/04-join-yanni.png` });
+await Y.getByRole('button', { name: /I’m Yanni/ }).click();
+await Y.locator('.turn-banner').waitFor();
+await Y.waitForTimeout(700); await Y.screenshot({ path: `${SHOTS}/05-home-yanni.png` });
+console.log('LINK', link);
+console.log(errors.join('\n') || 'no console errors');
+await b.close();

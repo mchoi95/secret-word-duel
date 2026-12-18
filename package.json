@@ -1,0 +1,23 @@
+{
+  "name": "secret-word-duel",
+  "version": "1.0.0",
+  "description": "A cozy two-player secret word game for Martin & Yanni",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "test:db": "psql -h /tmp -p 54322 -U postgres -f tests/db_test.sql",
+    "test:e2e": "node tests/e2e/duel.mjs && node tests/e2e/edge.mjs"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4",
+    "ws": "^8.23.3"
+  },
+  "private": true,
+  "type": "module"
+}

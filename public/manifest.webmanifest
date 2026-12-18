@@ -1,0 +1,13 @@
+{
+  "name": "Secret Word Duel",
+  "short_name": "Word Duel",
+  "description": "A cozy two-player word game.",
+  "display": "standalone",
+  "background_color": "#fff3e4",
+  "theme_color": "#fde3cf",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
